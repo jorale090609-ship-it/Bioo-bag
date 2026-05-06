@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bio Bag | Embalaje Biodegradable</title>
+  <style>
+    :root {
+      --green-dark: #2f5d3a;
+      --green: #4f8a4d;
+      --green-soft: #eaf5e4;
+      --brown-dark: #5a3e2b;
+      --brown: #8b6b4f;
+      --brown-soft: #f4ebe2;
+      --cream: #fbfaf6;
+      --text: #26302a;
+      --white: #ffffff;
+      --shadow: 0 14px 40px rgba(0, 0, 0, 0.10);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(79, 138, 77, 0.12), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(139, 107, 79, 0.12), transparent 28%),
+        var(--cream);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(251, 250, 246, 0.82);
+      border-bottom: 1px solid rgba(47, 93, 58, 0.08);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--green-dark);
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 900;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+      color: #42524a;
+    }
+
+    .hero {
+      padding: 58px 0 26px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 14px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 5vw, 4.8rem);
+      line-height: 1.02;
+      color: var(--green-dark);
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      max-width: 60ch;
+      margin: 18px 0 28px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .btn {
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: 2px solid transparent;
+      transition: 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 170px;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .btn.secondary {
+      background: white;
+      border-color: rgba(90, 62, 43, 0.18);
+      color: var(--brown-dark);
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.78);
+      border: 1px solid rgba(47, 93, 58, 0.08);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 8px 26px rgba(0,0,0,0.04);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--brown-dark);
+    }
+
+    .visual {
+      background: linear-gradient(180deg, #fff, rgba(234,245,228,0.9));
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(47, 93, 58, 0.08);
+    }
+
+    .visual-card {
+      border-radius: 22px;
+      overflow: hidden;
+      background: #f9f6f1;
+      border: 1px solid rgba(90, 62, 43, 0.12);
+    }
+
+    .visual-top {
+      height: 220px;
+      background:
+        linear-gradient(135deg, rgba(47, 93, 58, 0.95), rgba(79, 138, 77, 0.85)),
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420"><rect width="700" height="420" fill="none"/><circle cx="120" cy="100" r="70" fill="rgba(255,255,255,0.10)"/><circle cx="590" cy="70" r="110" fill="rgba(255,255,255,0.08)"/><path d="M0 320 Q150 260 260 300 T520 290 T700 310 V420 H0 Z" fill="rgba(255,255,255,0.10)"/></svg>');
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .package-art {
+      width: 82%;
+      height: 82%;
+      max-width: 430px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 22px;
+      backdrop-filter: blur(2px);
+      padding: 16px;
+    }
+
+    .visual-bottom {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .mini-box {
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fff, var(--brown-soft));
+      padding: 14px;
+      border: 1px solid rgba(90, 62, 43, 0.10);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .mini-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--green-soft), #fff);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      font-size: 1.5rem;
+    }
+
+    section {
+      padding: 28px 0 10px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+    }
+
+    .section-lead {
+      max-width: 70ch;
+      margin-top: 0;
+      margin-bottom: 22px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.85);
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(47, 93, 58, 0.08);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    .card-img {
+      height: 190px;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: linear-gradient(135deg, rgba(234,245,228,0.95), rgba(244,235,226,0.95));
+    }
+
+    .card-body {
+      padding: 18px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      color: var(--brown-dark);
+      font-size: 1.2rem;
+    }
+
+    .card p { margin: 0; }
+
+    .about-contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .panel {
+      background: white;
+      border-radius: 24px;
+      padding: 22px;
+      border: 1px solid rgba(47, 93, 58, 0.08);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.05);
+    }
+
+    .info-row {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(90, 62, 43, 0.10);
+    }
+
+    .info-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--green-soft);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      font-size: 1.1rem;
+    }
+
+    .footer {
+      margin-top: 26px;
+      padding: 20px 0 34px;
+      color: #516055;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    .highlight {
+      color: var(--green-dark);
+      font-weight: 700;
+    }
+
+    .gallery-svg {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      display: block;
+    }
+
+    .hero-svg {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      filter: drop-shadow(0 18px 24px rgba(0,0,0,0.12));
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .cards,
+      .about-contact {
+        grid-template-columns: 1fr;
+      }
+      .stats {
+        grid-template-columns: 1fr;
+      }
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-mark">BB</div>
+        <div>
+          Bio Bag
+          <div style="font-size:0.82rem;font-weight:600;color:#6c7b70;">Embalaje biodegradable</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#productos">Productos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="inicio">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Soluciones sostenibles para tu negocio</span>
+          <h1>Bio Bag</h1>
+          <p>
+            Somos una empresa enfocada en ofrecer embalaje biodegradable con una imagen natural,
+            práctica y responsable con el medio ambiente. Diseñamos soluciones para bolsas, cajas
+            y otros empaques que ayudan a presentar tus productos de forma limpia y profesional.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="#contacto">Solicitar información</a>
+            <a class="btn secondary" href="#productos">Ver productos</a>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <strong>100%</strong>
+              <span>Enfoque ecológico</span>
+            </div>
+            <div class="stat">
+              <strong>Eco</strong>
+              <span>Materiales biodegradables</span>
+            </div>
+            <div class="stat">
+              <strong>Marca</strong>
+              <span>Presentación moderna</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual">
+          <div class="visual-card">
+            <div class="visual-top">
+              <div class="package-art">
+                <svg class="hero-svg" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustración de empaques biodegradables">
+                  <defs>
+                    <linearGradient id="bagGrad" x1="0" x2="1" y1="0" y2="1">
+                      <stop offset="0%" stop-color="#f7f0e6"/>
+                      <stop offset="100%" stop-color="#d5b89d"/>
+                    </linearGradient>
+                    <linearGradient id="boxGrad" x1="0" x2="1" y1="0" y2="1">
+                      <stop offset="0%" stop-color="#c89b6d"/>
+                      <stop offset="100%" stop-color="#8b6b4f"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="0" y="0" width="640" height="360" rx="28" fill="rgba(255,255,255,0.02)"/>
+                  <circle cx="520" cy="70" r="54" fill="rgba(255,255,255,0.08)"/>
+                  <circle cx="110" cy="70" r="38" fill="rgba(255,255,255,0.08)"/>
+                  <g transform="translate(70,35)">
+                    <rect x="0" y="70" width="190" height="190" rx="18" fill="url(#boxGrad)" opacity="0.95"/>
+                    <path d="M0 90 L95 30 L190 90" fill="none" stroke="#f4ebe2" stroke-width="16" stroke-linejoin="round"/>
+                    <path d="M95 30 L95 250" fill="none" stroke="#f4ebe2" stroke-width="14" stroke-linecap="round"/>
+                    <path d="M0 90 L95 145 L190 90" fill="none" stroke="#f4ebe2" stroke-width="14" stroke-linecap="round"/>
+                    <text x="95" y="176" text-anchor="middle" font-family="Arial" font-size="28" font-weight="700" fill="#fff">CAJA</text>
+                  </g>
+                  <g transform="translate(300,20)">
+                    <path d="M60 65 C60 35 100 24 130 24 C160 24 200 35 200 65 L200 260 C200 275 190 288 174 288 L86 288 C70 288 60 275 60 260 Z" fill="url(#bagGrad)"/>
+                    <path d="M88 70 C84 38 112 25 130 25 C148 25 176 38 172 70" fill="none" stroke="#8b6b4f" stroke-width="10" stroke-linecap="round"/>
+                    <path d="M84 120 Q130 100 176 120" fill="none" stroke="#2f5d3a" stroke-width="6"/>
+                    <path d="M84 155 Q130 135 176 155" fill="none" stroke="#2f5d3a" stroke-width="6"/>
+                    <text x="130" y="215" text-anchor="middle" font-family="Arial" font-size="28" font-weight="700" fill="#5a3e2b">BOLSA</text>
+                  </g>
+                  <g transform="translate(510,120)">
+                    <ellipse cx="45" cy="130" rx="55" ry="14" fill="rgba(0,0,0,0.12)"/>
+                    <path d="M18 80 C18 50 34 26 45 26 C56 26 72 50 72 80 L72 124 C72 140 60 150 45 150 C30 150 18 140 18 124 Z" fill="#e6f2df" stroke="#2f5d3a" stroke-width="4"/>
+                    <path d="M34 44 C31 32 36 18 45 16 C54 18 59 32 56 44" fill="none" stroke="#2f5d3a" stroke-width="4" stroke-linecap="round"/>
+                    <text x="45" y="102" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#2f5d3a">ECO</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="visual-bottom">
+              <div class="mini-box">
+                <div class="mini-icon">♻</div>
+                <div><strong>Reciclable</strong><br><span>Diseñado para reducir el impacto ambiental.</span></div>
+              </div>
+              <div class="mini-box">
+                <div class="mini-icon">🌿</div>
+                <div><strong>Natural</strong><br><span>Colores y estilo acordes a la temática eco.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="productos">
+      <h2 class="section-title">Nuestros productos</h2>
+      <p class="section-lead">
+        En Bio Bag manejamos productos pensados para empaque, presentación y protección de artículos,
+        siempre con un enfoque biodegradable y una estética limpia y profesional.
+      </p>
+      <div class="cards">
+        <article class="card">
+          <div class="card-img">
+            <svg class="gallery-svg" viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" aria-label="Bolsa biodegradable">
+              <rect width="320" height="220" rx="24" fill="#f6f1e8"/>
+              <ellipse cx="160" cy="176" rx="82" ry="15" fill="rgba(0,0,0,0.10)"/>
+              <path d="M110 56 C110 34 128 18 160 18 C192 18 210 34 210 56 L210 170 C210 184 199 196 184 196 L136 196 C121 196 110 184 110 170 Z" fill="#d9c2aa" stroke="#6b4c36" stroke-width="4"/>
+              <path d="M126 61 C124 41 138 28 160 28 C182 28 196 41 194 61" fill="none" stroke="#6b4c36" stroke-width="6" stroke-linecap="round"/>
+              <path d="M128 98 Q160 82 192 98" fill="none" stroke="#2f5d3a" stroke-width="4"/>
+              <path d="M128 127 Q160 111 192 127" fill="none" stroke="#2f5d3a" stroke-width="4"/>
+              <text x="160" y="156" text-anchor="middle" font-family="Arial" font-size="24" font-weight="700" fill="#5a3e2b">BOLSA</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3>Bolsas biodegradables</h3>
+            <p>Perfectas para tiendas, pedidos, entregas y presentación de productos ligeros.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img">
+            <svg class="gallery-svg" viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" aria-label="Caja biodegradable">
+              <rect width="320" height="220" rx="24" fill="#f6f1e8"/>
+              <ellipse cx="160" cy="176" rx="82" ry="15" fill="rgba(0,0,0,0.10)"/>
+              <rect x="92" y="54" width="136" height="112" rx="12" fill="#b8895f" stroke="#6b4c36" stroke-width="4"/>
+              <path d="M92 84 L160 38 L228 84" fill="none" stroke="#f5e8dc" stroke-width="14" stroke-linejoin="round"/>
+              <path d="M160 38 V166" fill="none" stroke="#f5e8dc" stroke-width="12" stroke-linecap="round"/>
+              <path d="M92 84 L160 120 L228 84" fill="none" stroke="#f5e8dc" stroke-width="12" stroke-linecap="round"/>
+              <text x="160" y="141" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#fff">CAJA ECO</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3>Cajas de embalaje</h3>
+            <p>Ideales para transporte y protección de artículos, con un diseño resistente y sostenible.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img">
+            <svg class="gallery-svg" viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" aria-label="Empaque ecológico">
+              <rect width="320" height="220" rx="24" fill="#f6f1e8"/>
+              <circle cx="95" cy="72" r="36" fill="#dceecf" stroke="#2f5d3a" stroke-width="4"/>
+              <circle cx="160" cy="72" r="36" fill="#ead8c8" stroke="#6b4c36" stroke-width="4"/>
+              <circle cx="225" cy="72" r="36" fill="#dceecf" stroke="#2f5d3a" stroke-width="4"/>
+              <rect x="76" y="116" width="168" height="60" rx="16" fill="#8b6b4f" opacity="0.95"/>
+              <text x="160" y="153" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#fff">EMPAQUE</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3>Embalajes personalizados</h3>
+            <p>Opciones para adaptar la presentación de tu marca con una imagen ecológica y moderna.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="nosotros">
+      <h2 class="section-title">Sobre nosotros</h2>
+      <div class="about-contact">
+        <div class="panel">
+          <p class="section-lead" style="margin-bottom:0;">
+            <span class="highlight">Bio Bag</span> nace como una propuesta de embalaje biodegradable para negocios que desean cuidar el medio ambiente sin perder una buena presentación.
+            Nuestra identidad visual combina verde y café para transmitir naturaleza, responsabilidad y confianza.
+          </p>
+        </div>
+        <div class="panel">
+          <p class="section-lead" style="margin-bottom:0;">
+            Ofrecemos empaques funcionales, llamativos y coherentes con una marca ecológica. Nuestra meta es aportar soluciones que ayuden a comunicar valores sostenibles desde el primer contacto con el cliente.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <h2 class="section-title">Contacto</h2>
+      <div class="about-contact">
+        <div class="panel">
+          <h3 style="margin-top:0;color:var(--brown-dark);">Escríbenos</h3>
+          <div class="info-row">
+            <div class="info-badge">✉</div>
+            <div>
+              <strong>Correo electrónico</strong><br />
+              <a href="mailto:holaembalajebiodegradable@gmail.com">holaembalajebiodegradable@gmail.com</a>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-badge">☎</div>
+            <div>
+              <strong>Número de contacto</strong><br />
+              <a href="tel:3105641011">3105641011</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="background: linear-gradient(135deg, #ffffff, #eff7e9);">
+          <h3 style="margin-top:0;color:var(--green-dark);">Mensaje de presentación</h3>
+          <p>
+            En <span class="highlight">Bio Bag</span> creemos que el embalaje también puede comunicar respeto por la naturaleza.
+            Por eso ofrecemos soluciones biodegradables con una estética elegante, simple y profesional.
+          </p>
+          <p style="margin-bottom:0;">
+            Diseñamos empaques que ayudan a destacar tu negocio mientras aportan a un futuro más sostenible.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      © 2026 Bio Bag · Embalaje biodegradable · Verde y café para una identidad
